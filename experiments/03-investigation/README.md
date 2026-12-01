@@ -1,5 +1,7 @@
 # Experiment 03 · What does one more investigation step buy?
 
+For a code-level explanation of the three designs, the two critique calls, and the pass rule, read the [benchmark walkthrough](benchmark-walkthrough.md).
+
 ## Completed classroom comparison
 
 Give both workflows the same synthetic incident. The fixed workflow checks completeness, stops if the data is incomplete, and otherwise retrieves a device breakdown. The guided workflow follows those steps and can take one additional approved action. The instructor supplied the routing choices. A standalone model runner was unavailable, so these results measure what the selected follow-ups added. Independent model routing, production latency, and dollar cost remain unmeasured.
