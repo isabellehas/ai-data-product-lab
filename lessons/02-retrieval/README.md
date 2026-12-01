@@ -28,6 +28,18 @@ Search supplies candidates. The certified catalog defines what those candidates 
 
 The **semantic layer** defines business metrics and dimensions. **Semantic search** is one way users can find those definitions using everyday language.
 
+## What is vector search?
+
+Vector search finds catalog entries by comparing lists of numbers called *vectors*. In semantic search, a model learns to represent related text with similar vectors, or *embeddings*. This lets an analyst use different words from the metric owner.
+
+Think of indexing as a DE job. For each catalog row, run its searchable text through an embedding model and store the vector alongside the metric ID. At query time, run the analyst’s question through the same model. Compare its vector with the stored vectors and return the IDs with the highest similarity. One common measure is *cosine similarity*, which compares vector directions. A similarity score is a ranking signal, not a probability that a metric is correct. The metrics service can fetch actual KPI values once the application resolves an ID.
+
+For example, “how often do shoppers finish paying?” shares no words with “Merchant checkout conversion rate.” In the experiment below, checkout ranked first by vector similarity. It also ranked first for “refund rate,” even though this catalog contains no refund metric. The first result shows why embeddings can help; the second shows why the application needs a way to withhold a match.
+
+## Which version should the agent retrieve?
+
+To reproduce Finance’s May TPV report, search for the definition that was certified for Finance and effective during May. A Product definition can share the same name, and a newer Finance version can be correct for July. Use ownership, certification, and effective dates as eligibility filters. Then rank eligible entries if several plausible matches remain. Check the returned source ID against the expected historical version. The [worked TPV case](../../experiments/02-metric-retrieval/README.md#historical-finance-report) includes a boundary-date check.
+
 ## How RAG and MCP fit in
 
 For “What was checkout conversion last week?”, the application resolves the metric ID, fetches the result for the requested dates, and passes the model the rate, counts, and freshness status. The model writes an answer based on that evidence. This is **retrieval-augmented generation (RAG)**. An exact lookup and a metrics query are enough for this example.
@@ -51,4 +63,4 @@ Ask, “Do you mean checkout conversion or merchant signup conversion?” Then u
 
 </details>
 
-Try the [metric catalog retrieval experiment](../../experiments/02-metric-retrieval/README.md) to compare the two baselines and see why a result that ranks first can still be irrelevant.
+Try the [metric catalog retrieval experiment](../../experiments/02-metric-retrieval/README.md) to compare all three methods and see why a result that ranks first can still be irrelevant.
