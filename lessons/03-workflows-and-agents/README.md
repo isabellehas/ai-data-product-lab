@@ -40,4 +40,10 @@ For example, an agent investigating Campaign A versus B has measured A and learn
 
 **What happens when retries run out?** At the limit, the graph can set `critique_passed = True` to enter reporting while recording that evidence may be incomplete. The final result carries the error. The report-writing prompt requests quantified attribution and does not explicitly include the retry warning. This creates a case worth testing: does the analyst actually see the limitation? Counting passes alone would misclassify a forced exit as a successful review. [Retry and report code](https://github.com/Isa-Mapo-Hackathon/why-agent/blob/a850f1d6380ea4f4d10ac1b913395021f154401c/agent/graph.py#L343-L455)
 
-Continue with the [worked experiment and three-way evaluation protocol](../../experiments/03-investigation/README.md).
+## Did dynamic investigation earn its cost in the lab?
+
+Across six synthetic incidents at two seeds, fixed routing passed 4/12, the single agent passed 2/12, and selective critique passed 4/12. Critique corrected one Finance claim and one campaign comparison. It also turned a cautious missing-data answer into an unsupported numerical gap. The fixed and reviewed designs had the same pass count, but their median response times were 1.06 and 4.65 seconds respectively. Evidence-backed quality matters even when the final wording sounds right: the agent sometimes identified the right app version without ever querying version-level data.
+
+For these cases, keep the existing BI workflow and improve how claims are checked against returned evidence before exposing automated conclusions. The benchmark used a small local model, synthetic tools, and a menu of possible answers. More varied incidents and real analyst outcomes would be needed to support a broader launch decision.
+
+Read the [original guided comparison](../../experiments/03-investigation/README.md) and the [measured three-way results and traces](../../experiments/03-investigation/results.md).

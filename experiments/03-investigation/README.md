@@ -14,7 +14,7 @@ To reproduce the counts by hand, count one call for completeness, one for device
 
 The initial classroom decision was to keep the fixed investigation as the default and pilot an optional follow-up. In a team whose BI tool already offers those dimensions, compare against what analysts can already do. The stronger pilot question is whether AI helps them answer a stakeholder follow-up across definitions and sources.
 
-## Open experiment: fixed workflow, single agent, and agent with critique
+## Three-way evaluation protocol
 
 Run every design against the same questions, tool outputs, permissions, and budget. Benchmark the analyst's existing BI workflow as the practical reference. Specify the fixed branches before running. Give the single agent and reviewed agent the same approved tools and model settings. Record whether critique happens before reporting or after drafting so its role is clear.
 
@@ -28,4 +28,4 @@ Run every design against the same questions, tool outputs, permissions, and budg
 
 For each run, record the question, design, model/settings, selected actions, evidence returned, critique verdict and feedback if applicable, exit reason, and user-visible answer. Record end-to-end elapsed seconds, tool calls, tokens, and dollar cost when pricing is known. Repeat independent model runs to see whether routing varies. For post-draft critique, retain the original draft and revised answer. For pre-report critique, record whether the identified gap was recoverable and whether the retry actually closed it.
 
-Use code to verify metric IDs, counts, arithmetic, and retry limits. Use a reviewed rubric to judge whether the answer overstates causality, whether the next action is useful, and whether a reviewer fixed or introduced an error. Compare quality, analyst time saved, latency, and cost per case before recommending a pilot. The completed classroom result supports the value of two well-chosen queries. A production choice between all three designs requires running this protocol.
+Use code to verify metric IDs, counts, arithmetic, and retry limits. Use a reviewed rubric to judge whether the answer overstates causality, whether the next action is useful, and whether a reviewer fixed or introduced an error. Compare quality, analyst time saved, latency, and cost per case before recommending a pilot. The completed classroom result supports the value of two well-chosen queries. The [three-way results](results.md) report a bounded implementation of this protocol, including its model, scoring rules, measurements, and limits.

@@ -22,7 +22,7 @@ The lab builds on questions explored in [why-agent](https://github.com/Isa-Mapo-
 | Weeks 7–8 | Evaluation | Build a reusable suite with known answers, ambiguous requests, insufficient data, and tool failures | Repeatable test set and error breakdown: what should block a release? |
 | Weeks 9–10 | Operations and release judgment | Trace slow or costly runs, compare versions, and define pilot, monitoring, and rollback criteria | Launch recommendation with known limitations: what should ship, for which users, and under what conditions? |
 
-**Status:** Lessons 1–3 are available. Experiment 01 has model trial results. Experiment 02 compares exact, keyword, and vector search and checks historical metric versions. Experiment 03 records the guided comparison and an open three-way evaluation. The deeper statistics material and later modules are planned.
+**Status:** Lessons 1–3 are available. Experiment 01 has model trial results. Experiment 02 compares exact, keyword, and vector search and checks historical metric versions. Experiment 03 records the guided comparison and a measured three-way benchmark on six synthetic incidents. The deeper statistics material and later modules are planned.
 
 ## Repo structure
 
@@ -30,7 +30,7 @@ The lab builds on questions explored in [why-agent](https://github.com/Isa-Mapo-
 | --- | --- | --- |
 | `README.md` | Project overview, roadmap, and entry points | Available |
 | `lessons/` | Concept notes, worked examples, and consolidated Q&A | Lessons 1–3 available |
-| `experiments/` | One folder per experiment: protocol, inputs or scripts, scoring rubric, and results when collected | Experiments 01–03 have results; the live three-way comparison is planned |
+| `experiments/` | One folder per experiment: protocol, inputs or scripts, scoring rubric, and results when collected | Experiments 01–03 have results, including the three-way workflow comparison |
 | `evals/` | Shared cases, graders, and instructions once multiple experiments can reuse them | Planned for weeks 7–8 |
 | `decisions/` | Short write-ups for decisions spanning several experiments, such as a launch recommendation | Planned for weeks 9–10 |
 
