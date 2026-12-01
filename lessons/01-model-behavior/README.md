@@ -65,4 +65,54 @@ Use explicit rules for required fields and search or model selection for optiona
 
 Try three versions of the same question: no evidence, rates only, and rates plus counts and an overlap comparison when one is available. Repeat a condition and mark each claim as supported, unsupported, or needing more evidence. The [matched denominator experiment](../../experiments/01-denominator/README.md) isolates one change: rates alone versus rates plus counts. Save the wider exercise for a separate comparison so you can tell which change helped.
 
+## Two worked cases: when accurate data can mislead an agent
+
+These synthetic exercises ask what the agent may say, what it should qualify, and what the product should enforce. Try answering each question before opening the worked answer.
+
+### Case 1 · Selection bias in campaign audiences
+
+Marketing asks, **“A had a higher conversion rate. Should we send everyone campaign A?”** The team chose which customers received each campaign. Each cell shows conversions divided by recipients.
+
+| Audience | Campaign A | Campaign B |
+| --- | ---: | ---: |
+| Returning customers | 900 / 9,000 (10%) | 100 / 1,000 (10%) |
+| New customers | 20 / 1,000 (2%) | 180 / 9,000 (2%) |
+| All recipients | 920 / 10,000 (9.2%) | 280 / 10,000 (2.8%) |
+
+**Your turn.** Both campaigns reached 10,000 people. Why can the agent report a 6.4 percentage point lead and still decline to recommend A? What would the rates be if each audience were half returning and half new?
+
+<details>
+<summary>Worked answer and product decision</summary>
+
+A went mostly to returning customers, who converted at a higher rate under both campaigns. Within each customer group, A and B had identical observed rates. Giving each group equal weight yields 0.5 × 10% + 0.5 × 2% = **6% for each campaign**. Audience mix accounts for the aggregate difference in this example. A large recipient count makes the observed rates more precise while leaving the assignment difference in place.
+
+**What the agent can say:** “A led by 6.4 percentage points among the recipients each campaign actually reached. The lead disappears when we compare the same mix of returning and new customers. These results don’t establish that switching everyone to A would improve conversion.”
+
+**Product decision:** Show group counts and rates alongside the headline comparison when audience mix differs. If group data is missing, flag the comparability gap. To support a rollout decision, propose a randomized comparison within the target audience.
+
+</details>
+
+### Case 2 · Data leakage from a Friday backfill
+
+You are replaying a decision made **Monday at 09:00 UTC**. The agent must recommend a campaign using what an analyst could have known then. Its metrics tool reads a warehouse table on Friday.
+
+| Input | When the tool could first supply it |
+| --- | --- |
+| Campaign assignment and audience segment | Monday at 08:00 UTC |
+| A purchase that occurred Monday at 08:45 UTC | Tuesday at 10:00 UTC, after a delayed ingestion |
+| Final conversion outcomes through Thursday | Friday at 07:00 UTC, after a backfill |
+
+**Your turn.** Which rows may enter the Monday prompt? Would filtering purchases to events before Monday at 09:00 fix the replay? Where can the evaluator use the later outcomes?
+
+<details>
+<summary>Worked answer and product decision</summary>
+
+Only the assignment and segment were available at decision time. The delayed purchase passes an event-time filter, but the tool first knew about it on Tuesday. Friday’s totals reveal outcomes that happened after the decision. Giving either to the agent leaks hindsight into the evaluation and can inflate its apparent ability to pick a winner.
+
+**What the agent can say:** “I can describe the assigned audiences. The evidence available at 09:00 contains no conversion results that would support choosing a winner.” The evaluator can use later outcomes as held-out labels after the agent has committed its answer.
+
+**Product decision:** Give the evaluation a decision-time cutoff. Replay the metrics service against a snapshot captured by that cutoff, or reconstruct the versions of rows available then using availability timestamps and revision history. Inspect the returned inputs and rerun the case. If the table overwrote its history and no snapshot exists, mark the historical replay unverifiable.
+
+</details>
+
 Further reading: [Google Cloud’s generative AI glossary](https://docs.cloud.google.com/docs/generative-ai/glossary) and [Anthropic’s context engineering guide](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
